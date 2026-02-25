@@ -1,4 +1,3 @@
-/* --- 1. DESIGN SYSTEM & VARIABLES --- */
 :root {
     --color-bg-primary: #0a0a0a;
     --color-bg-secondary: #1c1c1c;
@@ -8,22 +7,18 @@
     --color-accent-hover: #b5922b;
     --color-glass: rgba(255, 255, 255, 0.03);
     --color-border-subtle: rgba(255, 255, 255, 0.1);
-
     --font-display: 'Montserrat', sans-serif;
     --font-body: 'Inter', sans-serif;
-
     --spacing-sm: 1rem;
     --spacing-md: 2rem;
     --spacing-lg: 4rem;
     --spacing-xl: 8rem;
-
     --border-radius-sm: 4px;
     --border-radius-md: 12px;
     --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
     --glow-gold: 0 0 20px rgba(212, 175, 55, 0.2);
 }
 
-/* --- 2. RESET & BASE --- */
 *,
 *::before,
 *::after {
@@ -35,6 +30,7 @@
 html {
     scroll-behavior: smooth;
     font-size: 16px;
+    overflow-x: hidden;
 }
 
 body {
@@ -85,9 +81,6 @@ a {
     padding: var(--spacing-lg) 0;
 }
 
-/* --- 3. COMPONENTS --- */
-
-/* Buttons */
 .btn {
     display: inline-block;
     padding: 1rem 2rem;
@@ -101,7 +94,6 @@ a {
     border-radius: var(--border-radius-sm);
     position: relative;
     border: none;
-    /* Reset padrão button */
 }
 
 .btn--primary {
@@ -132,7 +124,6 @@ a {
     text-align: center;
 }
 
-/* NOVO: Estilo para Inputs do Formulário */
 .form-input {
     width: 100%;
     padding: 1rem;
@@ -156,7 +147,6 @@ a {
     opacity: 0.7;
 }
 
-/* Section Header */
 .section-header {
     margin-bottom: var(--spacing-lg);
     border-left: 3px solid var(--color-accent);
@@ -173,9 +163,6 @@ a {
     font-family: var(--font-body);
 }
 
-/* --- 4. SECTIONS --- */
-
-/* Header */
 .header {
     position: fixed;
     top: 0;
@@ -202,21 +189,19 @@ a {
     align-items: center;
 }
 
-/* LOGO + TEXTO CONFIG */
 .header__logo {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     letter-spacing: 2px;
     display: flex;
     align-items: center;
-    gap: 0.8rem;
+    gap: 0.5rem;
 }
 
-/* Estilo da Imagem Circular */
 .header__logo-img {
-    width: 45px;
-    height: 45px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     object-fit: cover;
     border: 2px solid var(--color-accent);
@@ -226,7 +211,6 @@ a {
     color: var(--color-accent);
 }
 
-/* Nav Desktop */
 .nav__list {
     display: none;
 }
@@ -239,42 +223,6 @@ a {
     cursor: pointer;
 }
 
-@media (min-width: 768px) {
-    .header__toggle {
-        display: none;
-    }
-
-    .nav__list {
-        display: flex;
-        list-style: none;
-        gap: 2rem;
-        align-items: center;
-    }
-
-    .nav__link {
-        font-size: 0.85rem;
-        font-weight: 500;
-        transition: color 0.3s ease;
-    }
-
-    .nav__link:hover {
-        color: var(--color-accent);
-    }
-
-    .nav__link--cta {
-        border: 1px solid var(--color-accent);
-        padding: 0.5rem 1.2rem;
-        border-radius: var(--border-radius-sm);
-        color: var(--color-accent);
-    }
-
-    .nav__link--cta:hover {
-        background: var(--color-accent);
-        color: var(--color-bg-primary);
-    }
-}
-
-/* Nav Mobile Overlay */
 .nav.active {
     position: fixed;
     top: 0;
@@ -295,7 +243,6 @@ a {
     gap: 2rem;
 }
 
-/* Hero */
 .hero {
     position: relative;
     height: 100vh;
@@ -345,7 +292,7 @@ a {
 }
 
 .hero__title {
-    font-size: 2.5rem;
+    font-size: 2rem;
     margin-bottom: 1.5rem;
     line-height: 1.1;
 }
@@ -359,17 +306,17 @@ a {
     margin-right: auto;
 }
 
-/* CONTAINER DOS BOTÕES (SIMÉTRICOS) */
 .hero__actions {
     display: flex;
+    flex-direction: column;
     justify-content: center;
-    gap: 1.5rem;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
     margin-top: 2rem;
 }
 
 .hero__actions .btn {
-    min-width: 300px;
+    width: 100%;
     text-align: center;
     display: flex;
     justify-content: center;
@@ -396,17 +343,6 @@ a {
     background: var(--color-accent);
 }
 
-@media (min-width: 768px) {
-    .hero__title {
-        font-size: 4rem;
-    }
-
-    .hero__description {
-        font-size: 1.1rem;
-    }
-}
-
-/* Services (Cards ALINHADOS) */
 .services__grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -448,13 +384,6 @@ a {
     font-size: 0.95rem;
 }
 
-@media (min-width: 1024px) {
-    .services__grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-/* Showcase (Vertical) */
 .showcase__grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -481,28 +410,20 @@ a {
     transform: scale(1.05);
 }
 
-/* NOVO: Container do Botão Instagram */
 .showcase__action-container {
     display: flex;
     justify-content: center;
     margin-top: 3rem;
 }
 
-/* Ajuste no botão do Instagram para centralizar ícone e texto */
 .showcase__action-container .btn {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    width: 100%;
+    justify-content: center;
 }
 
-
-@media (min-width: 768px) {
-    .showcase__grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-/* Differentials */
 .differentials {
     background: var(--color-bg-secondary);
     border-top: 1px solid var(--color-border-subtle);
@@ -537,21 +458,20 @@ a {
     color: var(--color-text-muted);
 }
 
-@media (min-width: 768px) {
-    .differentials__container {
-        grid-template-columns: repeat(3, 1fr);
-    }
+.contact {
+    overflow-x: hidden;
+    width: 100%;
 }
 
-/* Contact */
 .contact__wrapper {
     display: grid;
     gap: 3rem;
 }
 
 .contact__title {
-    font-size: 2.5rem;
+    font-size: 1.8rem;
     margin-bottom: 1.5rem;
+    line-height: 1.3;
 }
 
 .text-gold {
@@ -577,7 +497,7 @@ a {
 
 .contact__cta-box {
     background: var(--color-bg-secondary);
-    padding: 3rem;
+    padding: 2rem 1.5rem;
     border-radius: var(--border-radius-md);
     border: 1px solid var(--color-border-subtle);
     text-align: center;
@@ -591,14 +511,6 @@ a {
     width: 100%;
 }
 
-@media (min-width: 768px) {
-    .contact__wrapper {
-        grid-template-columns: 1fr 1fr;
-        align-items: center;
-    }
-}
-
-/* Footer */
 .footer {
     padding: 2rem 0;
     background: #000;
@@ -609,9 +521,12 @@ a {
 
 .footer__container {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
+    gap: 1rem;
     padding: 0;
+    text-align: center;
 }
 
 .footer__socials {
@@ -626,4 +541,103 @@ a {
 
 .footer__socials a:hover {
     color: var(--color-accent);
+}
+
+@media (min-width: 768px) {
+    .header__toggle {
+        display: none;
+    }
+
+    .header__logo {
+        font-size: 1.5rem;
+        gap: 0.8rem;
+    }
+
+    .header__logo-img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .nav__list {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        align-items: center;
+    }
+
+    .nav__link {
+        font-size: 0.85rem;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+
+    .nav__link:hover {
+        color: var(--color-accent);
+    }
+
+    .nav__link--cta {
+        border: 1px solid var(--color-accent);
+        padding: 0.5rem 1.2rem;
+        border-radius: var(--border-radius-sm);
+        color: var(--color-accent);
+    }
+
+    .nav__link--cta:hover {
+        background: var(--color-accent);
+        color: var(--color-bg-primary);
+    }
+
+    .hero__title {
+        font-size: 4rem;
+    }
+
+    .hero__description {
+        font-size: 1.1rem;
+    }
+
+    .hero__actions {
+        flex-direction: row;
+        gap: 1.5rem;
+    }
+
+    .hero__actions .btn {
+        width: auto;
+        min-width: 300px;
+    }
+
+    .showcase__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .showcase__action-container .btn {
+        width: auto;
+    }
+
+    .differentials__container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .contact__title {
+        font-size: 3rem;
+    }
+
+    .contact__wrapper {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+    }
+
+    .contact__cta-box {
+        padding: 3rem;
+    }
+
+    .footer__container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+@media (min-width: 1024px) {
+    .services__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }

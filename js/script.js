@@ -105,7 +105,10 @@ window.addEventListener('load', () => {
     // Formulário de Contato
     gsap.from('.contact__cta-box', {
         scrollTrigger: { trigger: '.contact', start: "top 70%" },
-        x: 50, opacity: 0, duration: 1, ease: "power3.out"
+        x: 50,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out"
     });
 });
 
